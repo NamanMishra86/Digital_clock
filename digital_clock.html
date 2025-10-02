@@ -1,0 +1,49 @@
+      <!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; margin: 0;
+      background-color: #dddddd;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    #clock-container {
+      text-align: center;
+
+      background: #444; padding: 20px 40px;
+      border-radius: 8px;
+    }
+    #clock { font-size: 60px; color: white; margin-bottom: 5px; }
+    #date  { font-size: 24px; color: gold; }
+  </style>
+</head>
+<body>
+  <div id="clock-container">
+    <div id="clock">--:--:-- --</div>
+    <div id="date">Loading date...</div>
+  </div>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let hour = now.getHours();
+      const min = now.getMinutes();
+      const sec = now.getSeconds();
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      hour = hour % 12;
+      hour = hour ? hour : 12; // convert 0 to 12
+      const hh = hour < 10 ? '0'+hour : hour;
+      const mm = min  < 10 ? '0'+min  : min;
+      const ss = sec  < 10 ? '0'+sec  : sec;
+      document.getElementById('clock').textContent = "${hours}}:${Minutes}:${Secound} ${ampm}" ;
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
